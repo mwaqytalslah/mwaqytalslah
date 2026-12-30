@@ -1,0 +1,12 @@
+{
+  "canvas":{"width":761,"height":1344,"scale":2},
+  "designId":"design1",
+  "design":{"id":"design1","name":"اختبار","bg":"#f6f0df","ink":"#173b31","accent":"#d7a94b","paper":"#fffaf0","style":0},
+  "app":{"designs":[{"id":"design1","name":"اختبار","bg":"#f6f0df","ink":"#173b31","accent":"#d7a94b","paper":"#fffaf0","style":0}]},
+  "fields":[{"key":"gregorian","label":"التاريخ الميلادي","type":"date","visible":true},{"key":"hijri","label":"التاريخ الهجري","type":"date","visible":true},{"key":"day","label":"اليوم","type":"text","visible":true},{"key":"fajr","label":"الفجر","type":"time","visible":true},{"key":"dhuhr","label":"الظهر","type":"time","visible":true},{"key":"asr","label":"العصر","type":"time","visible":true},{"key":"maghrib","label":"المغرب","type":"time","visible":true},{"key":"isha","label":"العشاء","type":"time","visible":true},{"key":"dua","label":"الدعاء","type":"long","visible":true}],
+  "layout":{"design1":{"__texts":{"prayerTitle":"مواقيت الصلاة","ramadan":"رمضان المبارك","footer":"تقويم الهادي"},"__visibility":{"title":true,"meta":true}}},
+  "row":{"gregorian":"29/12/2026","gregorianMonth":"ديسمبر","hijri":"10 رمضان 1448 هـ","hijriMonth":"رمضان","day":"الثلاثاء","fajr":"05:10","dhuhr":"11:55","asr":"14:45","maghrib":"16:58","isha":"18:20","dua":"اللهم تقبل منا"},
+  "year":"2026","hijriYear":"1448","month":11,
+  "texts":{"prayerTitle":"مواقيت الصلاة","ramadanText":"رمضان المبارك","footerText":"تقويم الهادي","showPrayerTitle":true,"showCalendarMeta":true},
+  "flags":{"dailyDuaActive":false,"occasionsActive":false}
+}
