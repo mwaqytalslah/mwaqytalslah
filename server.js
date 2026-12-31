@@ -43,7 +43,8 @@ app.post('/render', async (req, res) => {
     const browser = await getBrowser();
     context = await browser.newContext({ deviceScaleFactor: size.scale, viewport: { width: size.w, height: size.h } });
     const page = await context.newPage();
-    await page.goto(`file://${pageFile}?renderOnly=1`, { waitUntil: 'load', timeout: 30000 });
+    await page.goto(`file://${pageFile}?renderOnly=1`, { waitUntil: 'networkidle', timeout: 30000 });
+    await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; });
     await page.evaluate(async payload => {
       if (!window.renderFromPayload) throw new Error('نسخة الواجهة لا تحتوي renderFromPayload.');
       await window.renderFromPayload(payload);
