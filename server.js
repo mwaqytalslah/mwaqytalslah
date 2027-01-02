@@ -28,8 +28,14 @@ function validate(payload) {
 }
 
 async function getBrowser() {
-  if (!browserPromise) browserPromise = chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
-  return browserPromise;
+  if (!browserPromise) {
+    browserPromise = chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] })
+      .then(b => { b.on('disconnected', () => { browserPromise = undefined; }); return b; })
+      .catch(e => { browserPromise = undefined; throw e; });
+  }
+  const browser = await browserPromise;
+  if (!browser.isConnected()) { browserPromise = undefined; return getBrowser(); }
+  return browser;
 }
 
 app.get('/healthz', (req, res) => res.json({ ok: true, service: 'imsakiyah-canvas-renderer' }));
